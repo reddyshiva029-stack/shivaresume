@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeAI — Shiva Panduga</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0d1b2a;--navy2:#1b2d42;--navy3:#243750;--teal:#00c9a7;--teal2:#00a388;--teal3:#007a66;--off:#f5f3ee;--off2:#ece9e2;--text:#1a1a2e;--muted:#5a6478;--white:#ffffff;--danger:#e05252;--success:#2ec27e;--radius:12px;--radius-sm:6px;--shadow:0 4px 24px rgba(0,0,0,0.08);}
+body{font-family:'Syne',sans-serif;background:var(--off);color:var(--text);min-height:100vh;overflow-x:hidden;}
+nav{background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:64px;position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-mark{width:32px;height:32px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:18px;color:var(--navy);}
+.logo-text{font-size:16px;font-weight:700;color:var(--white);letter-spacing:-0.02em;}
+.logo-text span{color:var(--teal);}
+.nav-badge{background:rgba(0,201,167,0.15);border:1px solid rgba(0,201,167,0.3);color:var(--teal);font-size:11px;font-weight:600;letter-spacing:0.08em;padding:4px 10px;border-radius:20px;text-transform:uppercase;}
+.hero{background:var(--navy);padding:4rem 2.5rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,201,167,0.07) 0%,transparent 70%);pointer-events:none;}
+.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.4rem);color:var(--white);line-height:1.1;letter-spacing:-0.02em;margin-bottom:1rem;}
+.hero h1 em{color:var(--teal);font-style:italic;}
+.hero p{color:rgba(255,255,255,0.5);font-size:1rem;max-width:480px;margin:0 auto;line-height:1.65;font-weight:400;}
+.tab-bar{background:var(--navy2);display:flex;justify-content:center;border-top:1px solid rgba(255,255,255,0.06);position:sticky;top:64px;z-index:99;}
+.tab-btn{background:none;border:none;padding:14px 36px;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);cursor:pointer;letter-spacing:0.04em;border-bottom:2px solid transparent;transition:all 0.2s;display:flex;align-items:center;gap:8px;}
+.tab-btn:hover{color:rgba(255,255,255,0.75);}
+.tab-btn.active{color:var(--teal);border-bottom-color:var(--teal);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.main{max-width:1100px;margin:0 auto;padding:2.5rem 2rem 5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+@media(max-width:800px){.main{grid-template-columns:1fr;}}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+.card-header{background:var(--navy2);padding:1.1rem 1.5rem;display:flex;align-items:center;gap:10px;}
+.card-header-icon{width:28px;height:28px;background:rgba(0,201,167,0.18);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.card-header h2{font-size:14px;font-weight:600;color:var(--white);}
+.card-body{padding:1.4rem;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+input[type=text],input[type=email],textarea{width:100%;background:var(--off);border:1.5px solid var(--off2);border-radius:var(--radius-sm);padding:9px 12px;font-family:'Syne',sans-serif;font-size:13.5px;color:var(--text);outline:none;transition:border-color 0.2s;resize:none;}
+input:focus,textarea:focus{border-color:var(--teal2);background:var(--white);}
+.fc{grid-column:1/-1;}
+.jda{width:100%;min-height:190px;background:var(--off);border:1.5px solid var(--off2);border-radius:var(--radius-sm);padding:12px;font-family:'DM Mono',monospace;font-size:12.5px;color:var(--text);outline:none;line-height:1.7;resize:vertical;transition:border-color 0.2s;}
+.jda:focus{border-color:var(--teal2);background:var(--white);}
+.jda::placeholder{color:var(--muted);opacity:0.6;}
+.cc{text-align:right;font-size:11px;color:var(--muted);margin-top:4px;}
+.tone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;}
+.tb{border:1.5px solid var(--off2);background:var(--off);border-radius:var(--radius-sm);padding:8px 6px;text-align:center;cursor:pointer;font-family:'Syne',sans-serif;font-size:12px;font-weight:500;color:var(--muted);transition:all 0.2s;}
+.tb:hover{border-color:var(--teal2);color:var(--teal2);}
+.tb.active{border-color:var(--teal);background:rgba(0,201,167,0.1);color:var(--teal3);font-weight:700;}
+.ti{font-size:15px;display:block;margin-bottom:3px;}
+.gbtn{width:100%;margin-top:1.2rem;background:var(--teal);color:var(--navy);border:none;border-radius:var(--radius-sm);padding:13px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background 0.2s,transform 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.gbtn:hover{background:var(--teal2);}
+.gbtn:active{transform:scale(0.98);}
+.gbtn:disabled{background:var(--off2);color:var(--muted);cursor:not-allowed;transform:none;}
+.sp{width:15px;height:15px;border:2px solid rgba(13,27,42,0.25);border-top-color:var(--navy);border-radius:50%;animation:spin 0.7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.op{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-height:400px;}
+.oh{background:var(--navy2);padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.ohl{display:flex;align-items:center;gap:10px;}
+.oh h2{font-size:14px;font-weight:600;color:var(--white);}
+.sd{width:8px;height:8px;border-radius:50%;background:var(--muted);}
+.sd.live{background:var(--success);animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.oa{display:flex;gap:8px;}
+.ab{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:var(--radius-sm);padding:5px 12px;color:rgba(255,255,255,0.8);font-family:'Syne',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;display:none;}
+.ab:hover{background:rgba(255,255,255,0.2);color:var(--white);}
+.ab.vis{display:block;}
+.ob{padding:1.5rem;flex:1;}
+.es{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;gap:12px;text-align:center;}
+.ei{width:52px;height:52px;background:var(--off);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.es h3{font-size:15px;font-weight:600;}
+.es p{font-size:13px;color:var(--muted);max-width:240px;line-height:1.55;}
+.lo{display:none;flex-direction:column;align-items:center;justify-content:center;height:300px;gap:16px;text-align:center;}
+.lo.vis{display:flex;}
+.lr{width:44px;height:44px;border:3px solid var(--off2);border-top-color:var(--teal);border-radius:50%;animation:spin 0.8s linear infinite;}
+.lt{font-size:14px;color:var(--muted);font-weight:500;}
+.ls{font-size:12px;color:var(--muted);opacity:0.7;}
+.eb{display:none;background:#fff5f5;border:1.5px solid #fccaca;border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:var(--danger);margin-bottom:1rem;}
+.eb.vis{display:block;}
+.ro{display:none;font-family:'Syne',sans-serif;line-height:1.65;}
+.ro.vis{display:block;}
+.rs{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--off2);}
+.rs:last-child{border-bottom:none;margin-bottom:0;}
+.rl{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal3);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.rl::after{content:'';flex:1;height:1px;background:var(--teal);opacity:0.2;}
+.rc{font-size:13px;white-space:pre-wrap;line-height:1.7;}
+.clo{display:none;font-family:'Syne',sans-serif;}
+.clo.vis{display:block;}
+.clmeta{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:2px solid var(--navy);}
+.clname{font-family:'DM Serif Display',serif;font-size:20px;color:var(--navy);}
+.clcontact{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.8;}
+.cldate{font-size:12px;color:var(--muted);margin-bottom:0.9rem;}
+.clsubj{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:1.1rem;padding-bottom:0.8rem;border-bottom:1px solid var(--off2);}
+.clbody{font-size:13.5px;line-height:1.85;white-space:pre-wrap;}
+.hs{max-width:1100px;margin:0 auto 4rem;padding:0 2rem;}
+.hsh{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.hsh h3{font-size:14px;font-weight:700;color:var(--navy3);}
+.clrbtn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:600;padding:4px 8px;border-radius:4px;transition:color 0.2s;}
+.clrbtn:hover{color:var(--danger);}
+.hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;}
+.hc{background:var(--white);border:1.5px solid var(--off2);border-radius:var(--radius-sm);padding:13px 15px;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s;}
+.hc:hover{border-color:var(--teal2);box-shadow:0 2px 12px rgba(0,163,136,0.1);}
+.hct{font-size:13px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hcm{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.hbadge{background:rgba(0,201,167,0.1);color:var(--teal3);border-radius:4px;padding:2px 6px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;}
+.hbadge.cl{background:rgba(244,197,66,0.15);color:#9a7800;}
+footer{background:var(--navy);text-align:center;padding:1.5rem;font-size:12px;color:rgba(255,255,255,0.3);}
+footer span{color:var(--teal);}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="#"><div class="logo-mark">R</div><div class="logo-text">Resume<span>AI</span></div></a>
+  <div class="nav-badge">Shiva Panduga</div>
+</nav>
+<div class="hero">
+  <div class="hero-eyebrow">AI-Powered · Tailored · Instant</div>
+  <h1>Your resume &amp; cover letter,<br><em>built for the job.</em></h1>
+  <p>Paste any job description. Get a tailored resume and cover letter in seconds — powered by Claude AI.</p>
+</div>
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('resume',this)">📄 Resume Generator</button>
+  <button class="tab-btn" onclick="switchTab('cl',this)">✉️ Cover Letter</button>
+</div>
+
+<!-- RESUME TAB -->
+<div class="tab-panel active" id="panel-resume">
+  <div class="main">
+    <div class="card">
+      <div class="card-header"><div class="card-header-icon">📋</div><h2>Job Description Input</h2></div>
+      <div class="card-body">
+        <div class="grid2">
+          <div><label>Name</label><input type="text" id="rn" value="Shiva Prasad Reddy Panduga"></div>
+          <div><label>Target Role</label><input type="text" id="rr" placeholder="e.g. Support Technician"></div>
+          <div><label>Email</label><input type="email" id="re" value="reddyshiva029@gmail.com"></div>
+          <div><label>Phone</label><input type="text" id="rp" value="0428 587 232"></div>
+          <div class="fc"><label>Location</label><input type="text" id="rl2" value="Bundoora, VIC 3083"></div>
+        </div>
+        <div style="margin-bottom:12px">
+          <label>Paste Job Description</label>
+          <textarea class="jda" id="rjd" placeholder="Paste the full job description here..." oninput="cc('rjd','rcc')"></textarea>
+          <div class="cc" id="rcc">0 characters</div>
+        </div>
+        <div><label>Tone</label>
+          <div class="tone-grid">
+            <button class="tb active" data-tone="Professional" onclick="st(this,'rt')"><span class="ti">💼</span>Professional</button>
+            <button class="tb" data-tone="Confident & Direct" onclick="st(this,'rt')"><span class="ti">🎯</span>Confident</button>
+            <button class="tb" data-tone="Technical Expert" onclick="st(this,'rt')"><span class="ti">⚙️</span>Technical</button>
+          </div>
+        </div>
+        <button class="gbtn" id="rb" onclick="genResume()"><div class="sp" id="rs2"></div><span id="rbt">✦ Generate Resume</span></button>
+      </div>
+    </div>
+    <div class="op">
+      <div class="oh"><div class="ohl"><div class="sd" id="rd"></div><h2>Generated Resume</h2></div><div class="oa"><button class="ab" id="rc2" onclick="cpText('rraw','rc2')">Copy</button><button class="ab" id="rdl" onclick="dlText('rraw','rn','rr','resume')">Download .txt</button></div></div>
+      <div class="ob">
+        <div class="es" id="re2"><div class="ei">📄</div><h3>No resume yet</h3><p>Paste a JD and hit Generate.</p></div>
+        <div class="lo" id="rlo"><div class="lr"></div><div class="lt" id="rlt">Analysing...</div><div class="ls" id="rls">Claude is reading the JD</div></div>
+        <div class="eb" id="reb"></div>
+        <div class="ro" id="ro"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hs" id="rhs" style="display:none"><div class="hsh"><h3>Recent Resumes</h3><button class="clrbtn" onclick="clrHist('r')">Clear all</button></div><div class="hg" id="rhg"></div></div>
+</div>
+
+<!-- COVER LETTER TAB -->
+<div class="tab-panel" id="panel-cl">
+  <div class="main">
+    <div class="card">
+      <div class="card-header"><div class="card-header-icon">✉️</div><h2>Cover Letter Details</h2></div>
+      <div class="card-body">
+        <div class="grid2">
+          <div><label>Name</label><input type="text" id="cn" value="Shiva Prasad Reddy Panduga"></div>
+          <div><label>Target Role</label><input type="text" id="cr" placeholder="e.g. Support Technician"></div>
+          <div><label>Email</label><input type="email" id="ce" value="reddyshiva029@gmail.com"></div>
+          <div><label>Phone</label><input type="text" id="cp2" value="0428 587 232"></div>
+          <div><label>Hiring Manager</label><input type="text" id="cm" placeholder="e.g. Sarah Johnson (optional)"></div>
+          <div><label>Company Name</label><input type="text" id="cc2" placeholder="e.g. First Focus IT"></div>
+        </div>
+        <div style="margin-bottom:12px">
+          <label>Paste Job Description</label>
+          <textarea class="jda" id="cjd" placeholder="Paste the full job description here..." oninput="cc('cjd','ccc')"></textarea>
+          <div class="cc" id="ccc">0 characters</div>
+        </div>
+        <div style="margin-bottom:12px">
+          <label>Key Selling Point (optional)</label>
+          <input type="text" id="ck" placeholder="e.g. I independently resolved a DMARC issue the paid vendor couldn't fix">
+        </div>
+        <div><label>Style</label>
+          <div class="tone-grid">
+            <button class="tb active" data-tone="Professional & Warm" onclick="st(this,'ct')"><span class="ti">🤝</span>Warm</button>
+            <button class="tb" data-tone="Bold & Confident" onclick="st(this,'ct')"><span class="ti">🔥</span>Bold</button>
+            <button class="tb" data-tone="Concise & Direct" onclick="st(this,'ct')"><span class="ti">⚡</span>Concise</button>
+          </div>
+        </div>
+        <button class="gbtn" id="cb" onclick="genCL()"><div class="sp" id="cs"></div><span id="cbt">✦ Generate Cover Letter</span></button>
+      </div>
+    </div>
+    <div class="op">
+      <div class="oh"><div class="ohl"><div class="sd" id="cd"></div><h2>Generated Cover Letter</h2></div><div class="oa"><button class="ab" id="ccp" onclick="cpText('craw','ccp')">Copy</button><button class="ab" id="cdl" onclick="dlText('craw','cn','cr','cover_letter')">Download .txt</button></div></div>
+      <div class="ob">
+        <div class="es" id="ce2"><div class="ei">✉️</div><h3>No cover letter yet</h3><p>Fill in the details and hit Generate.</p></div>
+        <div class="lo" id="clo"><div class="lr"></div><div class="lt" id="clt">Reading the JD...</div><div class="ls" id="cls">Claude is crafting your story</div></div>
+        <div class="eb" id="ceb"></div>
+        <div class="clo" id="co"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hs" id="chs" style="display:none"><div class="hsh"><h3>Recent Cover Letters</h3><button class="clrbtn" onclick="clrHist('c')">Clear all</button></div><div class="hg" id="chg"></div></div>
+</div>
+
+<footer>Built for <span>Shiva Panduga</span> · Powered by Claude AI via OpenRouter · Mode3</footer>
+
+<script>
+const P={
+  sum:"Results-driven IT Support Specialist with 3+ years of hands-on experience across hardware, software, networking, and cloud environments. Proven ability to independently manage escalated incidents, enforce security policies, and drive continuous service improvement.",
+  exp:[
+    {t:"Technical Support Specialist",c:"E&S Trading Co (Discounts) Pty Ltd, Melbourne VIC",d:"Aug 2022 – Present",b:["Owned end-to-end technical support for 100+ end users, achieving 85%+ first-contact resolution rate.","Administered Microsoft Active Directory — managed OUs, enforced GPOs, delegated mailboxes — improving provisioning efficiency by 40%.","Led Sophos Endpoint Security implementation across all devices, achieving zero malware incidents post-deployment.","Deployed SOTI MobiControl MDM for full mobile fleet — remote wipe, policy enforcement, app distribution.","Administered Backupify cloud backup for M365, daily integrity checks and data restoration.","Managed lifecycle of 200+ IT assets, reducing loss and improving audit readiness.","Drove 20% reduction in repeat incidents via ticketing trend analysis within 6 months."]},
+    {t:"IT Technical Support Intern",c:"Bantel Technologies, Melbourne VIC",d:"Jun 2022 – Aug 2022",b:["Collaborated with senior engineers on live enterprise troubleshooting.","Upgraded 15+ laptops/desktops, improving boot times by 45%.","Integrated iOS frameworks improving app launch time and power efficiency.","Supported zero-downtime new client onboarding infrastructure setup."]}
+  ],
+  proj:[
+    {n:"Azure AD Home Lab",s:"Azure AD, Entra ID, PowerShell, Windows Server 2022",b:["Built hybrid Azure AD environment with Conditional Access and Zero Trust controls.","Automated bulk user provisioning via PowerShell, reducing admin time by 60%."]},
+    {n:"M365 Tenant Hardening",s:"M365 Admin Centre, Microsoft Defender, CIS Benchmark",b:["Audited M365 tenant against CIS Benchmark, achieving 94% compliance.","Deployed Microsoft Defender for Business endpoint protection."]},
+    {n:"Helpdesk Automation Dashboard",s:"Python, FreshService API, Google Sheets API",b:["Built ticket triage pipeline saving 3 hours/week of manual reporting.","Implemented Slack webhook alerts ensuring 99% uptime."]}
+  ],
+  edu:["Master of Science — Information & Communication Systems | Victorian Institute of Technology | Dec 2021","Professional Year Program | The Williams Light Institute | Apr 2022","Bachelor of Computer Science & Engineering | JNTU, Hyderabad | Jun 2018"],
+  skills:["Microsoft Azure AD","Entra ID","M365 Administration","Windows Server","Active Directory & GPO","FreshService ITSM","Sophos Endpoint","SOTI MobiControl","Backupify","LAN/WAN Troubleshooting","PowerShell","Python","iOS MDM","ITIL Principles"],
+  ach:["Independently diagnosed and resolved a critical DMARC/SPF/Microsoft Defender issue the paid vendor could not fix.","Led transition to FreshService ITSM platform.","Volunteered as COVID-19 Supervisor for Victorian Public Health Dept, coordinating 500+ residents/day."]
+};
+
+const tone={rt:'Professional',ct:'Professional & Warm'};
+const raw={rraw:'',craw:''};
+let rHist=[],cHist=[];
+try{rHist=JSON.parse(localStorage.getItem('rh')||'[]');}catch(e){}
+try{cHist=JSON.parse(localStorage.getItem('ch')||'[]');}catch(e){}
+
+const RS=[{k:'PROFESSIONAL SUMMARY',l:'Professional Summary'},{k:'WORK EXPERIENCE',l:'Work Experience'},{k:'KEY PROJECTS',l:'Key Projects'},{k:'EDUCATION',l:'Education'},{k:'TECHNICAL SKILLS',l:'Technical Skills'},{k:'APPLICATION NOTES',l:'Application Notes'}];
+const RSTG=[["Analysing job description...","Claude is reading the requirements"],["Matching your skills...","Finding the best fit for this role"],["Crafting your resume...","Writing tailored content"],["Polishing output...","Almost there..."]];
+const CSTG=[["Reading the job description...","Claude is understanding the role"],["Building your story...","Connecting experience to their needs"],["Writing the letter...","Crafting compelling paragraphs"],["Final polish...","Almost ready..."]];
+
+function cc(ta,cnt){document.getElementById(cnt).textContent=document.getElementById(ta).value.length.toLocaleString()+' characters';}
+function st(el,grp){el.closest('.tone-grid').querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));el.classList.add('active');tone[grp]=el.dataset.tone;}
+function switchTab(tab,el){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.getElementById('panel-'+tab).classList.add('active');}
+
+function setLoad(px,on,stgs){
+  const btn=document.getElementById(px+'b'),sp=document.getElementById(px+'s2')||document.getElementById(px+'s'),bt=document.getElementById(px+'bt'),dot=document.getElementById(px+'d'),lo=document.getElementById(px+'lo'),em=document.getElementById(px+'e2'),out=document.getElementById(px+'o'),er=document.getElementById(px+'eb');
+  if(on){
+    btn.disabled=true;if(sp)sp.style.display='block';bt.textContent='Generating...';dot.classList.add('live');
+    em.style.display='none';if(out)out.classList.remove('vis');er.classList.remove('vis');lo.classList.add('vis');
+    let si=0;const upd=()=>{document.getElementById(px+'lt').textContent=stgs[si][0];document.getElementById(px+'ls').textContent=stgs[si][1];si=(si+1)%stgs.length;};upd();
+    btn._t=setInterval(upd,2500);
+  }else{
+    btn.disabled=false;if(sp)sp.style.display='none';
+    bt.textContent=px==='r'?'✦ Generate Resume':'✦ Generate Cover Letter';
+    dot.classList.remove('live');lo.classList.remove('vis');
+    if(btn._t){clearInterval(btn._t);btn._t=null;}
+  }
+}
+
+function showErr(px,msg){const e=document.getElementById(px+'eb');e.textContent=msg;e.classList.add('vis');document.getElementById(px+'e2').style.display='none';document.getElementById(px+'lo').classList.remove('vis');}
+
+function cpText(rawKey,btnId){
+  if(!raw[rawKey])return;
+  navigator.clipboard.writeText(raw[rawKey]).then(()=>{const b=document.getElementById(btnId);const orig=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=orig,2000);});
+}
+
+function dlText(rawKey,nId,rId,suf){
+  if(!raw[rawKey])return;
+  const n=(document.getElementById(nId)?.value||'Shiva').split(' ')[0];
+  const r=(document.getElementById(rId)?.value||'Application').replace(/\s+/g,'_');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw[rawKey]],{type:'text/plain'}));a.download=n+'_'+r+'_'+suf+'.txt';a.click();
+}
+
+async function apiCall(ep,prompt){
+  const res=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+  if(!res.ok){const e=await res.json();throw new Error(e.error||'Server error '+res.status);}
+  const d=await res.json();if(!d.text)throw new Error('Empty response.');return d.text;
+}
+
+async function genResume(){
+  const jd=document.getElementById('rjd').value.trim();
+  if(!jd){showErr('r','Please paste a job description first.');return;}
+  const n=document.getElementById('rn').value.trim(),e=document.getElementById('re').value.trim(),ph=document.getElementById('rp').value.trim(),loc=document.getElementById('rl2').value.trim(),r=document.getElementById('rr').value.trim();
+  setLoad('r',true,RSTG);
+  const prompt=`You are an expert resume writer with 20 years experience for IT professionals in Australia.
+CANDIDATE: ${n} | ${e} | ${ph} | ${loc}
+SUMMARY: ${P.sum}
+EXPERIENCE:
+${P.exp.map(x=>x.t+' at '+x.c+' ('+x.d+')\n'+x.b.map(b=>'- '+b).join('\n')).join('\n\n')}
+PROJECTS:
+${P.proj.map(x=>x.n+' ('+x.s+')\n'+x.b.map(b=>'- '+b).join('\n')).join('\n\n')}
+EDUCATION: ${P.edu.join(' | ')}
+SKILLS: ${P.skills.join(', ')}
+ACHIEVEMENTS: ${P.ach.join(' | ')}
+JOB DESCRIPTION: ${jd}
+TONE: ${tone.rt}
+Write a complete tailored resume. Rewrite summary to mirror JD language. Prioritise most relevant bullets. Highlight 2-3 best projects. Max 14 skills. Australian English. No fluff.
+OUTPUT — use EXACTLY these headers:
+PROFESSIONAL SUMMARY
+[content]
+WORK EXPERIENCE
+[content]
+KEY PROJECTS
+[content]
+EDUCATION
+[content]
+TECHNICAL SKILLS
+[content]
+APPLICATION NOTES
+[2-3 sentences on fit + cover letter tip]`;
+  try{
+    const txt=await apiCall('/api/generate',prompt);
+    raw.rraw=txt;renderResume(txt,n,r);saveHist('r',r||'Resume',txt);setLoad('r',false,RSTG);
+  }catch(err){setLoad('r',false,RSTG);showErr('r','Error: '+err.message);}
+}
+
+function renderResume(txt,name,role){
+  const out=document.getElementById('ro');out.innerHTML='';
+  const hdr=document.createElement('div');hdr.style.cssText='margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:2px solid #0d1b2a;';
+  hdr.innerHTML='<div style="font-family:\'DM Serif Display\',serif;font-size:21px;color:#0d1b2a;margin-bottom:3px;">'+name+'</div>'+(role?'<div style="font-size:13px;color:#00a388;font-weight:600;">'+role+'</div>':'');
+  out.appendChild(hdr);
+  RS.forEach((s,i)=>{
+    const nk=RS[i+1]?.k||'ZZZEND';
+    const m=txt.match(new RegExp(s.k+'\\s*\\n([\\s\\S]*?)(?='+nk+'|$)','i'));
+    if(!m||!m[1].trim())return;
+    const sec=document.createElement('div');sec.className='rs';
+    const lb=document.createElement('div');lb.className='rl';lb.textContent=s.l;
+    const ct=document.createElement('div');ct.className='rc';ct.textContent=m[1].trim();
+    sec.appendChild(lb);sec.appendChild(ct);out.appendChild(sec);
+  });
+  out.classList.add('vis');document.getElementById('rc2').classList.add('vis');document.getElementById('rdl').classList.add('vis');document.getElementById('re2').style.display='none';
+}
+
+async function genCL(){
+  const jd=document.getElementById('cjd').value.trim();
+  if(!jd){showErr('c','Please paste a job description first.');return;}
+  const n=document.getElementById('cn').value.trim(),e=document.getElementById('ce').value.trim(),ph=document.getElementById('cp2').value.trim(),r=document.getElementById('cr').value.trim(),mgr=document.getElementById('cm').value.trim(),comp=document.getElementById('cc2').value.trim(),hook=document.getElementById('ck').value.trim();
+  setLoad('c',true,CSTG);
+  const sal=mgr?'Dear '+mgr:'Dear Hiring Manager';
+  const today=new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});
+  const prompt=`You are an expert cover letter writer for Australian IT professionals.
+CANDIDATE: ${n} | ${e} | ${ph} | Bundoora VIC 3083
+APPLYING FOR: ${r||'the advertised role'} at ${comp||'your company'}
+BACKGROUND: ${P.sum}
+KEY EXPERIENCE: ${P.exp.map(x=>x.t+' at '+x.c+': '+x.b.slice(0,3).join(' | ')).join('\n')}
+ACHIEVEMENTS: ${P.ach.join(' | ')}
+EDUCATION: ${P.edu[0]}
+SKILLS: ${P.skills.slice(0,10).join(', ')}
+${hook?'UNIQUE HOOK: '+hook:''}
+JOB DESCRIPTION: ${jd}
+STYLE: ${tone.ct}
+Write a compelling cover letter. 4 paragraphs: opening hook, role match, key proof point with achievement, closing CTA. Mirror JD keywords. Australian English. No clichés like "I am writing to apply". Start with attention-grabbing line. Under 350 words.
+Output ONLY the letter starting from the salutation:
+${sal},
+[body]
+Regards,
+${n}`;
+  try{
+    const txt=await apiCall('/api/coverletter',prompt);
+    raw.craw=txt;renderCL(txt,n,e,ph,r,comp,today);saveHist('c',r||'Cover Letter',txt);setLoad('c',false,CSTG);
+  }catch(err){setLoad('c',false,CSTG);showErr('c','Error: '+err.message);}
+}
+
+function renderCL(txt,name,email,phone,role,comp,date){
+  const out=document.getElementById('co');out.innerHTML='';
+  out.innerHTML=`<div class="clmeta"><div class="clname">${name}</div><div class="clcontact">${email}<br>${phone}<br>Bundoora VIC 3083</div></div><div class="cldate">${date}</div><div class="clsubj">Re: Application — ${role||'the advertised role'}${comp?' at '+comp:''}</div><div class="clbody">${txt.trim().replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
+  out.classList.add('vis');document.getElementById('ccp').classList.add('vis');document.getElementById('cdl').classList.add('vis');document.getElementById('ce2').style.display='none';
+}
+
+function saveHist(px,role,content){
+  const e={id:Date.now(),role,content,date:new Date().toLocaleDateString('en-AU',{day:'2-digit',month:'short',year:'numeric'})};
+  if(px==='r'){rHist.unshift(e);if(rHist.length>8)rHist=rHist.slice(0,8);try{localStorage.setItem('rh',JSON.stringify(rHist));}catch(e){}renderHist('r',rHist);}
+  else{cHist.unshift(e);if(cHist.length>8)cHist=cHist.slice(0,8);try{localStorage.setItem('ch',JSON.stringify(cHist));}catch(e){}renderHist('c',cHist);}
+}
+
+function renderHist(px,list){
+  const sec=document.getElementById(px+'hs'),grid=document.getElementById(px+'hg');
+  if(!list.length){sec.style.display='none';return;}
+  sec.style.display='block';
+  const isCL=px==='c';
+  grid.innerHTML=list.map(h=>`<div class="hc" onclick="loadHist('${px}',${h.id})"><div class="hct">${h.role}</div><div class="hcm"><span class="hbadge ${isCL?'cl':''}">${isCL?'CL':'CV'}</span><span>${h.date}</span></div></div>`).join('');
+}
+
+function loadHist(px,id){
+  const list=px==='r'?rHist:cHist;const h=list.find(x=>x.id===id);if(!h)return;
+  if(px==='r'){raw.rraw=h.content;renderResume(h.content,document.getElementById('rn').value,h.role);}
+  else{raw.craw=h.content;const today=new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});renderCL(h.content,document.getElementById('cn').value,document.getElementById('ce').value,document.getElementById('cp2').value,h.role,document.getElementById('cc2').value,today);}
+}
+
+function clrHist(px){
+  if(px==='r'){rHist=[];try{localStorage.removeItem('rh');}catch(e){}document.getElementById('rhs').style.display='none';}
+  else{cHist=[];try{localStorage.removeItem('ch');}catch(e){}document.getElementById('chs').style.display='none';}
+}
+
+renderHist('r',rHist);renderHist('c',cHist);
+</script>
+</body>
+</html>
